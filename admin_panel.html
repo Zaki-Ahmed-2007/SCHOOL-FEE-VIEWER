@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard — Fee Management</title>
+  <link rel="stylesheet" href="admin_panel.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       TOP HEADER BAR
+  ══════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">🏫</div>
+      <div>
+        <div class="logo-title">Municipal School</div>
+        <div class="logo-sub">Fee Management System</div>
+      </div>
+    </div>
+
+    <!-- Admin Info Tiles -->
+    <div class="admin-info">
+
+      <!-- Full Name -->
+      <div class="admin-tile hoverable" id="adminName">
+        <span class="tile-label">Full Name</span>
+        <span class="tile-value">Arjun Mehta <span class="hint-icon">ⓘ</span></span>
+        <div class="admin-popup">
+          <div class="apopup-row">
+            <span class="apopup-label">Contact</span>
+            <span class="apopup-value">+91 98001 23456</span>
+          </div>
+          <div class="apopup-row">
+            <span class="apopup-label">Email</span>
+            <span class="apopup-value">arjun.mehta@school.edu</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile-divider"></div>
+
+      <!-- Admin ID -->
+      <div class="admin-tile hoverable" id="adminId">
+        <span class="tile-label">Admin ID</span>
+        <span class="tile-value">ADM042 <span class="hint-icon">ⓘ</span></span>
+        <div class="admin-popup compact">
+          <div class="apopup-row">
+            <span class="apopup-label">Full ID</span>
+            <span class="apopup-value mono">ADM-2024-042</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile-divider"></div>
+
+      <!-- Department -->
+      <div class="admin-tile hoverable" id="adminDept">
+        <span class="tile-label">Department</span>
+        <span class="tile-value">Finance & Accounts <span class="hint-icon">ⓘ</span></span>
+        <div class="admin-popup compact">
+          <div class="apopup-row">
+            <span class="apopup-label">HOD</span>
+            <span class="apopup-value">Dr. Rajan Pillai</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+      <button class="topbar-btn" onclick="showToast('Help: Call 1800-XXX-XXXX')">❓ Help</button>
+      <button class="topbar-btn danger" onclick="confirmLogout()">🚪 Logout</button>
+    </div>
+  </header>
+
+
+  <!-- ══════════════════════════════════════
+       MAIN LAYOUT  (sidebar + content)
+  ══════════════════════════════════════ -->
+  <div class="shell">
+
+    <!-- ── Right Sidebar: Academic Navigation ── -->
+    <aside class="sidebar">
+      <div class="sidebar-label">Academic Divisions</div>
+
+      <nav class="nav-menu">
+        <div class="nav-item active" onclick="selectNav(this, 'Primary School')">
+          <span class="nav-icon">🏫</span>
+          <span>Primary School</span>
+          <span class="nav-badge">142</span>
+        </div>
+        <div class="nav-item" onclick="selectNav(this, 'Secondary School')">
+          <span class="nav-icon">📚</span>
+          <span>Secondary School</span>
+          <span class="nav-badge">98</span>
+        </div>
+        <div class="nav-item" onclick="selectNav(this, 'Junior College')">
+          <span class="nav-icon">🎓</span>
+          <span>Junior College</span>
+          <span class="nav-badge">76</span>
+        </div>
+        <div class="nav-item" onclick="selectNav(this, 'Degree College')">
+          <span class="nav-icon">🏛️</span>
+          <span>Degree College</span>
+          <span class="nav-badge">54</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-div-name" id="activeDivName">Primary School</div>
+        <div class="sidebar-div-sub">370 students total</div>
+      </div>
+    </aside>
+
+
+    <!-- ── Main Content ── -->
+    <main class="content">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        Dashboard &rsaquo; <span id="breadcrumbDiv">Primary School</span>
+      </div>
+
+      <!-- ─ Stat Row ─ -->
+      <div class="stat-row">
+        <div class="stat-card blue">
+          <div class="stat-icon">💰</div>
+          <div class="stat-body">
+            <div class="stat-num">₹12,40,000</div>
+            <div class="stat-lbl">Total Collected</div>
+          </div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-body">
+            <div class="stat-num">₹3,20,000</div>
+            <div class="stat-lbl">Pending Payments</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">📈</div>
+          <div class="stat-body">
+            <div class="stat-num">₹1,85,000</div>
+            <div class="stat-lbl">This Month</div>
+          </div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon">📋</div>
+          <div class="stat-body">
+            <div class="stat-num">14</div>
+            <div class="stat-lbl">Awaiting Approval</div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ─ Dashboard Grid ─ -->
+      <div class="dash-grid">
+
+        <!-- Recent Payments -->
+        <section class="dash-card" id="recentPayments">
+          <div class="card-header">
+            <div class="card-title">🧾 Recent Payments</div>
+            <span class="card-badge green-b">Live</span>
+          </div>
+          <table class="dash-table">
+            <thead>
+              <tr><th>Student</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="student-cell"><div class="avatar av1">ZA</div>Zaki Ahmed</div></td>
+                <td class="amt">₹10,000</td>
+                <td><span class="method-tag upi">UPI</span></td>
+                <td class="date-col">24 Jul 2026</td>
+                <td><span class="status-pill paid">Paid</span></td>
+              </tr>
+              <tr>
+                <td><div class="student-cell"><div class="avatar av2">PS</div>Priya Shah</div></td>
+                <td class="amt">₹7,500</td>
+                <td><span class="method-tag upi">UPI</span></td>
+                <td class="date-col">23 Jul 2026</td>
+                <td><span class="status-pill paid">Paid</span></td>
+              </tr>
+              <tr>
+                <td><div class="student-cell"><div class="avatar av3">RK</div>Raj Kumar</div></td>
+                <td class="amt">₹15,000</td>
+                <td><span class="method-tag cash">Cash</span></td>
+                <td class="date-col">22 Jul 2026</td>
+                <td><span class="status-pill paid">Paid</span></td>
+              </tr>
+              <tr>
+                <td><div class="student-cell"><div class="avatar av4">AN</div>Aisha Nair</div></td>
+                <td class="amt">₹5,000</td>
+                <td><span class="method-tag cheque">Cheque</span></td>
+                <td class="date-col">21 Jul 2026</td>
+                <td><span class="status-pill pending">Pending</span></td>
+              </tr>
+              <tr>
+                <td><div class="student-cell"><div class="avatar av5">SM</div>Siddharth More</div></td>
+                <td class="amt">₹12,000</td>
+                <td><span class="method-tag upi">UPI</span></td>
+                <td class="date-col">20 Jul 2026</td>
+                <td><span class="status-pill paid">Paid</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+
+        <!-- Analysis Lab -->
+        <section class="dash-card" id="analysisLab">
+          <div class="card-header">
+            <div class="card-title">📊 Analysis Lab</div>
+            <span class="card-badge blue-b">Insights</span>
+          </div>
+
+          <!-- Mini stat blocks -->
+          <div class="analysis-grid">
+            <div class="analysis-block">
+              <div class="ab-label">Collection Rate</div>
+              <div class="ab-value">79.5%</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:79.5%;background:#2563eb;"></div></div>
+            </div>
+            <div class="analysis-block">
+              <div class="ab-label">UPI Share</div>
+              <div class="ab-value">61%</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:61%;background:#7c3aed;"></div></div>
+            </div>
+            <div class="analysis-block">
+              <div class="ab-label">Cash Share</div>
+              <div class="ab-value">24%</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:24%;background:#16a34a;"></div></div>
+            </div>
+            <div class="analysis-block">
+              <div class="ab-label">Cheque Share</div>
+              <div class="ab-value">15%</div>
+              <div class="progress-bar"><div class="progress-fill" style="width:15%;background:#d97706;"></div></div>
+            </div>
+          </div>
+
+          <!-- Trend bars (sparkline-style) -->
+          <div class="trend-section">
+            <div class="trend-label">Monthly Revenue Trend</div>
+            <div class="trend-bars">
+              <div class="trend-col"><div class="trend-bar" style="height:45%"></div><span>Feb</span></div>
+              <div class="trend-col"><div class="trend-bar" style="height:60%"></div><span>Mar</span></div>
+              <div class="trend-col"><div class="trend-bar" style="height:50%"></div><span>Apr</span></div>
+              <div class="trend-col"><div class="trend-bar" style="height:72%"></div><span>May</span></div>
+              <div class="trend-col"><div class="trend-bar" style="height:65%"></div><span>Jun</span></div>
+              <div class="trend-col active-bar"><div class="trend-bar" style="height:82%"></div><span>Jul</span></div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- Cheque Approvals -->
+        <section class="dash-card" id="chequeApprovals">
+          <div class="card-header">
+            <div class="card-title">🏦 Cheque Approvals</div>
+            <span class="card-badge yellow-b">3 Pending</span>
+          </div>
+          <div class="approval-list">
+
+            <div class="approval-item">
+              <div class="approval-left">
+                <div class="avatar av4">AN</div>
+                <div>
+                  <div class="approval-name">Aisha Nair</div>
+                  <div class="approval-meta">Cheque #004821 · Submitted 21 Jul</div>
+                </div>
+              </div>
+              <div class="approval-right">
+                <span class="approval-amt">₹5,000</span>
+                <button class="approve-btn" onclick="approveItem(this, 'Aisha Nair')">Approve</button>
+                <button class="reject-btn" onclick="rejectItem(this, 'Aisha Nair')">Reject</button>
+              </div>
+            </div>
+
+            <div class="approval-item">
+              <div class="approval-left">
+                <div class="avatar av6">DM</div>
+                <div>
+                  <div class="approval-name">Divya Menon</div>
+                  <div class="approval-meta">Cheque #004798 · Submitted 19 Jul</div>
+                </div>
+              </div>
+              <div class="approval-right">
+                <span class="approval-amt">₹8,500</span>
+                <button class="approve-btn" onclick="approveItem(this, 'Divya Menon')">Approve</button>
+                <button class="reject-btn" onclick="rejectItem(this, 'Divya Menon')">Reject</button>
+              </div>
+            </div>
+
+            <div class="approval-item">
+              <div class="approval-left">
+                <div class="avatar av7">KP</div>
+                <div>
+                  <div class="approval-name">Karan Patil</div>
+                  <div class="approval-meta">Cheque #004755 · Submitted 17 Jul</div>
+                </div>
+              </div>
+              <div class="approval-right">
+                <span class="approval-amt">₹12,000</span>
+                <button class="approve-btn" onclick="approveItem(this, 'Karan Patil')">Approve</button>
+                <button class="reject-btn" onclick="rejectItem(this, 'Karan Patil')">Reject</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- Cash Collection Approvals -->
+        <section class="dash-card" id="cashApprovals">
+          <div class="card-header">
+            <div class="card-title">💵 Cash Collection Approvals</div>
+            <span class="card-badge orange-b">2 Pending</span>
+          </div>
+          <div class="approval-list">
+
+            <div class="approval-item">
+              <div class="approval-left">
+                <div class="avatar av3">RK</div>
+                <div>
+                  <div class="approval-name">Raj Kumar</div>
+                  <div class="approval-meta">Cash Receipt #CR-0091 · Submitted 22 Jul</div>
+                </div>
+              </div>
+              <div class="approval-right">
+                <span class="approval-amt">₹15,000</span>
+                <button class="approve-btn" onclick="approveItem(this, 'Raj Kumar')">Confirm</button>
+                <button class="reject-btn" onclick="rejectItem(this, 'Raj Kumar')">Reject</button>
+              </div>
+            </div>
+
+            <div class="approval-item">
+              <div class="approval-left">
+                <div class="avatar av8">VJ</div>
+                <div>
+                  <div class="approval-name">Vijay Joshi</div>
+                  <div class="approval-meta">Cash Receipt #CR-0088 · Submitted 18 Jul</div>
+                </div>
+              </div>
+              <div class="approval-right">
+                <span class="approval-amt">₹6,000</span>
+                <button class="approve-btn" onclick="approveItem(this, 'Vijay Joshi')">Confirm</button>
+                <button class="reject-btn" onclick="rejectItem(this, 'Vijay Joshi')">Reject</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div><!-- /dash-grid -->
+
+    </main>
+  </div><!-- /shell -->
+
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="admin_panel.js"></script>
+</body>
+</html>
