@@ -266,3 +266,188 @@ table{
 }
 
 }
+/* Menu Button */
+
+.menu-btn{
+
+    position:fixed;
+
+    top:20px;
+    left:20px;
+
+    width:50px;
+    height:50px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#2563eb;
+    color:white;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    z-index:1000;
+
+}
+
+
+
+/* Overlay */
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:rgba(0,0,0,0.45);
+
+    display:none;
+
+    z-index:900;
+
+}
+
+
+.overlay.active{
+
+    display:block;
+
+}
+
+
+
+/* Side Menu */
+
+.side-menu{
+
+    position:fixed;
+
+    top:0;
+    right:-320px;
+
+    width:320px;
+
+    height:100vh;
+
+    background:#0f172a;
+
+    color:white;
+
+    z-index:1001;
+
+    transition:0.4s;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+
+.side-menu.active{
+
+    right:0;
+
+}
+
+
+
+/* Header */
+
+.menu-header{
+
+    padding:25px;
+
+    background:#1e40af;
+
+}
+
+
+
+.menu-header h2{
+
+    margin:0;
+
+}
+
+
+
+/* Menu Items */
+
+
+.menu-content{
+
+    flex:1;
+
+    padding:20px;
+
+}
+
+
+.menu-item{
+
+    padding:18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    transition:.3s;
+
+}
+
+
+.menu-item:hover{
+
+    background:#1e293b;
+
+}
+
+
+
+/* Logout */
+
+.logout{
+
+    padding:20px;
+
+    margin:20px;
+
+    background:#dc2626;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+}
+
+
+.logout:hover{
+
+    background:#b91c1c;
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:500px){
+
+    .side-menu{
+
+        width:80%;
+
+    }
+
+}
