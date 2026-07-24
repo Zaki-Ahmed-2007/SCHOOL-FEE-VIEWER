@@ -1,198 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Fee Portal</title>
-    <link rel="stylesheet" href="student_view.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Fee Portal</title>
+  <link rel="stylesheet" href="student_view.css" />
 </head>
-
 <body>
-        <!-- Menu Button -->
 
-    <button class="menu-btn" id="menuBtn">
-        ☰
-    </button>
+  <div class="container">
 
+    <!-- ── Student Information ── -->
+    <section class="student-card">
+      <h2>Student Information</h2>
+      <div class="info">
 
-    <!-- Overlay -->
-
-    <div class="overlay" id="overlay"></div>
-
-
-    <!-- Side Menu -->
-
-    <div class="side-menu" id="sideMenu">
-
-        <div class="menu-header">
-            <h2>Menu</h2>
-        </div>
-
-
-        <div class="menu-content">
-
-            <div class="menu-item">
-                <span>❓</span>
-                Help
+        <!-- Full Name with hover popup -->
+        <div class="info-item hoverable" id="infoName">
+          <span class="info-label">Full Name</span>
+          <p class="info-value">
+            Zaki Ahmed
+            <span class="hover-hint">ⓘ</span>
+          </p>
+          <div class="info-popup">
+            <div class="popup-row">
+              <span class="popup-label">Address</span>
+              <span class="popup-value">12, Rose Nagar, Mumbai – 400001</span>
             </div>
-
-
+            <div class="popup-row">
+              <span class="popup-label">Contact</span>
+              <span class="popup-value">+91 98765 43210</span>
+            </div>
+            <div class="popup-row">
+              <span class="popup-label">Guardian</span>
+              <span class="popup-value">+91 91234 56789</span>
+            </div>
+            <div class="popup-row">
+              <span class="popup-label">Email</span>
+              <span class="popup-value">zaki.ahmed@school.edu</span>
+            </div>
+          </div>
         </div>
 
-
-        <div class="logout">
-            <span>🚪</span>
-            Logout
+        <!-- Student ID with hover popup -->
+        <div class="info-item hoverable" id="infoId">
+          <span class="info-label">Student ID</span>
+          <p class="info-value">
+            ST1024
+            <span class="hover-hint">ⓘ</span>
+          </p>
+          <div class="info-popup">
+            <div class="popup-row">
+              <span class="popup-label">Roll Number</span>
+              <span class="popup-value">24</span>
+            </div>
+          </div>
         </div>
 
+        <!-- Class with hover popup -->
+        <div class="info-item hoverable" id="infoClass">
+          <span class="info-label">Class</span>
+          <p class="info-value">
+            FYDS
+            <span class="hover-hint">ⓘ</span>
+          </p>
+          <div class="info-popup">
+            <div class="popup-row">
+              <span class="popup-label">Class Teacher</span>
+              <span class="popup-value">Prof. Meena Sharma</span>
+            </div>
+            <div class="popup-row">
+              <span class="popup-label">HOD</span>
+              <span class="popup-value">Dr. Rajan Pillai</span>
+            </div>
+          </div>
+        </div>
 
+      </div>
+    </section>
+
+    <!-- ── Fee Summary ── -->
+    <section class="fee-summary">
+      <h2>Fee Summary <span class="hint">— hover a card to see breakdown</span></h2>
+
+      <div class="cards">
+
+        <!-- Total Fees -->
+        <div class="box-wrapper">
+          <div class="box" id="totalBox">
+            <span class="toggle-icon">▼</span>
+            <h3>Total Fees</h3>
+            <p>₹50,000</p>
+          </div>
+          <div class="dropdown" id="totalDrop">
+            <div class="dropdown-row">
+              <span class="fee-name">Tuition Fee</span>
+              <span class="fee-amount">₹35,000</span>
+              <span class="badge paid-b">Paid</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Transport Fee</span>
+              <span class="fee-amount">₹10,000</span>
+              <span class="badge pending-b">Pending</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Late Fee</span>
+              <span class="fee-amount">₹5,000</span>
+              <span class="badge pending-b">Pending</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paid -->
+        <div class="box-wrapper">
+          <div class="box paid-card" id="paidBox">
+            <span class="toggle-icon">▼</span>
+            <h3>Paid</h3>
+            <p>₹30,000</p>
+          </div>
+          <div class="dropdown" id="paidDrop">
+            <div class="dropdown-row">
+              <span class="fee-name">Tuition Fee</span>
+              <span class="fee-amount green">₹30,000</span>
+              <span class="badge paid-b">Paid in full</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Transport Fee</span>
+              <span class="fee-amount muted">₹0</span>
+              <span class="badge pending-b">Not paid</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Late Fee</span>
+              <span class="fee-amount muted">₹0</span>
+              <span class="badge pending-b">Not paid</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Remaining -->
+        <div class="box-wrapper">
+          <div class="box pending-card" id="pendingBox">
+            <span class="toggle-icon">▼</span>
+            <h3>Remaining</h3>
+            <p>₹20,000</p>
+          </div>
+          <div class="dropdown" id="pendingDrop">
+            <div class="dropdown-row">
+              <span class="fee-name">Tuition Fee</span>
+              <span class="fee-amount muted">₹0</span>
+              <span class="badge paid-b">Nothing due</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Transport Fee</span>
+              <span class="fee-amount red">₹10,000</span>
+              <span class="badge pending-b">Due</span>
+            </div>
+            <div class="dropdown-row">
+              <span class="fee-name">Late Fee</span>
+              <span class="fee-amount red">₹5,000</span>
+              <span class="badge pending-b">Due</span>
+            </div>
+            <div class="dropdown-row total-due-row">
+              <span class="fee-name bold">Total Due</span>
+              <span class="fee-amount red large">₹20,000</span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Fee Details ── -->
+    <section class="fee-details">
+      <h2>Fee Details</h2>
+      <table>
+        <tr>
+          <th>Fee Type</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+        <tr>
+          <td>Tuition Fee</td>
+          <td>₹35,000</td>
+          <td class="paid-text">✓ Paid</td>
+        </tr>
+        <tr>
+          <td>Transport Fee</td>
+          <td>₹10,000</td>
+          <td class="pending-text">● Pending</td>
+        </tr>
+        <tr>
+          <td>Late Fee</td>
+          <td>₹5,000</td>
+          <td class="pending-text">● Pending</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ── Payment ── -->
+    <section class="payment">
+      <h2>Pay Your Fees</h2>
+      <p class="payment-sub">Choose a payment method below. Hover over a card to learn more.</p>
+
+      <div class="payment-options">
+
+        <!-- UPI -->
+        <div class="pay-card" onclick="showToast('Redirecting to UPI payment...')">
+          <div class="pay-card-icon upi-icon">💳</div>
+          <div class="pay-card-body">
+            <span class="pay-card-title">Pay via UPI</span>
+            <span class="pay-card-tag instant">Instant</span>
+          </div>
+          <span class="pay-card-arrow">→</span>
+          <div class="pay-tooltip">
+            <div class="pay-tooltip-title">💳 UPI Payment</div>
+            <p>No additional information is required. Simply scan the QR code or use the provided UPI ID to complete your payment instantly.</p>
+          </div>
+        </div>
+
+        <!-- Cheque -->
+        <div class="pay-card" onclick="showToast('Submit your cheque at the school reception.')">
+          <div class="pay-card-icon cheque-icon">🏦</div>
+          <div class="pay-card-body">
+            <span class="pay-card-title">Pay via Cheque</span>
+            <span class="pay-card-tag pending">Pending Verification</span>
+          </div>
+          <span class="pay-card-arrow">→</span>
+          <div class="pay-tooltip">
+            <div class="pay-tooltip-title">🏦 Cheque Payment</div>
+            <p>Submit your cheque at the school reception. Your payment will remain <strong>Pending Verification</strong> until it is reviewed and approved by the administrator.</p>
+          </div>
+        </div>
+
+        <!-- Cash -->
+        <div class="pay-card" onclick="showToast('Visit the accounts office to pay in Cash.')">
+          <div class="pay-card-icon cash-icon">💵</div>
+          <div class="pay-card-body">
+            <span class="pay-card-title">Pay via Cash</span>
+            <span class="pay-card-tag pending">Pending Verification</span>
+          </div>
+          <span class="pay-card-arrow">→</span>
+          <div class="pay-tooltip">
+            <div class="pay-tooltip-title">💵 Cash Payment</div>
+            <p>Submit the payment at the school reception. Your payment will remain <strong>Pending Verification</strong> until it is confirmed and approved by the administrator.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ── Bottom Action Bar ── -->
+  <div class="bottom-bar">
+    <span class="school-name">📚 Municipal School Portal</span>
+    <div class="bottom-bar-actions">
+      <button class="bar-btn help-btn" onclick="showToast('Help: Call 1800-XXX-XXXX or email help@school.edu')">❓ Help</button>
+      <button class="bar-btn logout-btn" onclick="confirmLogout()">🚪 Logout</button>
     </div>
-    <div class="container">
+  </div>
 
-        <!-- Header -->
-        <header>
-            <h1>School Finance Viewer</h1>
-            <p>Student Fee Portal</p>
-        </header>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-
-        <!-- Student Information -->
-        <section class="student-card">
-
-            <h2>Student Information</h2>
-
-            <div class="info">
-
-                <div>
-                    <span>Name</span>
-                    <p>Zaki Ahmed</p>
-                </div>
-
-                <div>
-                    <span>Student ID</span>
-                    <p>ST1024</p>
-                </div>
-
-                <div>
-                    <span>Class</span>
-                    <p>FYDS</p>
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- Fee Summary -->
-
-        <section class="fee-summary">
-
-            <h2>Fee Summary</h2>
-
-            <div class="cards">
-
-                <div class="box">
-                    <h3>Total Fees</h3>
-                    <p>₹50,000</p>
-                </div>
-
-
-                <div class="box paid">
-                    <h3>Paid</h3>
-                    <p>₹30,000</p>
-                </div>
-
-
-                <div class="box pending">
-                    <h3>Remaining</h3>
-                    <p>₹20,000</p>
-                </div>
-
-
-            </div>
-
-        </section>
-
-
-
-        <!-- Fee Details -->
-
-        <section class="fee-details">
-
-            <h2>Fee Details</h2>
-
-
-            <table>
-
-                <tr>
-                    <th>Fee Type</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                </tr>
-
-
-                <tr>
-                    <td>Tuition Fee</td>
-                    <td>₹35,000</td>
-                    <td class="paid-text">Paid</td>
-                </tr>
-
-
-                <tr>
-                    <td>Transport Fee</td>
-                    <td>₹10,000</td>
-                    <td class="pending-text">Pending</td>
-                </tr>
-
-
-                <tr>
-                    <td>Late Fee</td>
-                    <td>₹5,000</td>
-                    <td class="pending-text">Pending</td>
-                </tr>
-
-
-            </table>
-
-
-        </section>
-
-
-
-        <!-- Payment -->
-
-        <section class="payment">
-
-            <h2>Pay Your Fees</h2>
-
-
-            <div class="payment-options">
-
-
-                <button>
-                    💳 Pay using UPI
-                </button>
-
-
-                <button>
-                    🏦 Pay using Cheque
-                </button>
-
-
-                <button>
-                    💵 Pay using Cash
-                </button>
-
-
-            </div>
-
-
-        </section>
-
-
-    </div>
-
-
+  <script src="student_view.js"></script>
 </body>
 </html>
