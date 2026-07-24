@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | School Finance</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="login-box">
+
+            <h1>School Finance Viwer</h1>
+            <h2>Admin Login</h2>
+
+            <p class="subtitle">
+                Authorized personnel only. Please sign in using your administrator credentials.
+            </p>
+
+            <form>
+
+                <label for="adminId">Admin ID</label>
+                <input
+                    type="text"
+                    id="adminId"
+                    placeholder="Enter your Admin ID"
+                    required
+                >
+
+                <label for="adminPassword">Admin Password</label>
+                <input
+                    type="password"
+                    id="adminPassword"
+                    placeholder="Enter your Password"
+                    required
+                >
+
+                <button id = "btn" type="submit">Login</button>
+                <p id="error"></p>
+
+            </form>
+
+            <p class="warning">
+                Unauthorized access is prohibited.
+            </p>
+
+        </div>
+
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

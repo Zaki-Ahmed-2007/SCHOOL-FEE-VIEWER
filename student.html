@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | School Finance</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="login-box">
+
+            <h1>School Finance Viewer</h1>
+            <h2>Student Login</h2>
+
+            <p class="subtitle">
+                Sign in using your Student ID provided by your school.
+            </p>
+
+            <form>
+
+                <label for="studentId">Student ID</label>
+                <input
+                    type="text"
+                    id="studentId"
+                    placeholder="Enter your Student ID"
+                    required
+                >
+
+                <small>
+                    Your Student ID is printed on your school identity card.
+                </small>
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button  id ="loginBtn" type="submit">Login</button>
+                <p id="error"></p>
+
+            </form>
+
+            <p class="forgot">
+                Forgot your password?<br>
+                Please contact your school administrator.
+            </p>
+
+        </div>
+
+    </div>
+    <!-- <script src="student.js"></script> -->
+</body>
+</html>
